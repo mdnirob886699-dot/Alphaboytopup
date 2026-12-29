@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALPHA BOY TOPUP</title>
+<meta name="claude:search" content="ALPHA BOY TOPUP is a demo of a mobile Free Fire top-up shop in Bengali with picture cards, a wallet, a recent orders list and an admin panel for products, images, payment numbers and order status.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#f4f6ff;--card:#fff;--ink:#14162b;--mute:#62657d;--p:#7657ff;--price:#5b3fe0;--line:#dcdcee;color-scheme:light;background:var(--bg);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-theme=dark]{--bg:#0d1026;--card:#181c3a;--ink:#f3f3fb;--mute:#a5a8c4;--price:#ffd24a;--line:#343a70;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 'Baloo Da 2',sans-serif}
+header,main{max-width:600px;margin:auto}main{padding:0 12px 120px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:800;line-height:1}header small{display:block;font-size:.65rem;color:var(--p)}
+a{color:var(--p)}.pill{margin-left:auto;background:var(--p);color:#fff;border-radius:99px;padding:8px 16px;text-decoration:none}
+.notice{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);white-space:nowrap}.notice b{background:var(--p);color:#fff;padding:8px 12px;z-index:1}
+marquee{padding:8px}
+.hero{margin:10px 0;min-height:160px;border-radius:14px;padding:20px;background:#3b0c9e center/cover;color:#fff;font:800 1.7rem/1.3 'Baloo Da 2';display:flex;align-items:center;justify-content:space-between}
+h2{font-size:1.25rem;margin:18px 0 8px;border-left:5px solid var(--p);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pk{padding:0;border:2px solid var(--line);border-bottom:5px solid #b9aaff;border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pk.on{border-color:var(--p)}.art{aspect-ratio:1;background:radial-gradient(circle,#7b3df0,#160a3d 70%) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;line-height:1.1;text-shadow:0 2px 0 #000,0 0 6px #000}
+.art i{font-style:normal;font-size:2.4rem}.art em{font-style:normal;color:#ffd83d}.pk span{display:block;padding:6px 2px;font-size:.85rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+input,select{width:100%;padding:11px;margin:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.btn{border:0;border-radius:8px;background:var(--p);color:#fff;font:inherit;padding:9px 14px;cursor:pointer}.wide{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--mute);font-size:.8rem;padding:8px 0}nav a.on{color:var(--p)}nav b{display:block;font-size:1.3rem}
+nav .plus b{width:52px;height:52px;margin:-30px auto 0;border-radius:50%;background:var(--p);color:#fff;font-size:2rem;line-height:52px}
+.note{font-size:.85rem;color:var(--mute)}
+.pk{border:1px solid var(--line);border-bottom:3px solid var(--p);border-radius:16px;box-shadow:0 8px 20px #0006}
+.pk.on{box-shadow:0 0 0 3px var(--p),0 0 22px var(--p)}.pk b{color:var(--price);font-size:1.05rem}
+.art{background-color:#14104a}.hero{min-height:200px;align-items:flex-end;box-shadow:inset 0 -90px 60px -20px #000c;border:1px solid var(--line);text-shadow:0 2px 8px #000}
+.btn{background:linear-gradient(180deg,#fff3,#0000),var(--p);box-shadow:0 4px 14px #0005}
+.box{box-shadow:0 6px 16px #0003}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:9px}a.pk{text-decoration:none;text-align:center}a.btn{display:inline-block;text-decoration:none;margin-top:4px}
+.art{justify-content:flex-end;padding:6px;text-align:center}.head{display:flex;gap:12px;align-items:center;font-size:1.2rem}.head .art{width:84px;font-size:0;flex:none;border-radius:10px}
+.box h3{margin:0 0 10px;font-size:1.15rem}h3 i{display:inline-block;width:30px;line-height:30px;margin-right:8px;border-radius:50%;background:var(--p);color:#fff;text-align:center;font-style:normal}
+.list .pk{min-height:84px;padding:6px}
+.box[data-m=nagad],span[data-m=nagad]{display:none}
+[data-pay=bKash]{border-bottom-color:#e2136e}[data-pay=Nagad]{border-bottom-color:#f6921e}
+#wheel{width:180px;height:180px;margin:10px auto;border-radius:50%;border:6px solid var(--price);background:conic-gradient(#7657ff 0 45deg,#ffb020 0 90deg,#e0467c 0 135deg,#16a085 0 180deg,#7657ff 0 225deg,#ffb020 0 270deg,#e0467c 0 315deg,#16a085 0);transition:transform 2s ease-out}
+.badge{color:var(--price);font-weight:800;text-align:center}p.badge{border:1px solid var(--p);border-radius:99px;padding:6px}small.badge{display:block;font-size:.68rem}
+.cover{position:relative;margin:10px 0}.cover video{width:100%;aspect-ratio:16/9;border-radius:14px;display:block;background:#000}.cover{overflow:hidden;border-radius:14px;box-shadow:0 10px 30px #000a}.cover video{object-fit:cover}
+.snd{position:absolute;top:8px;right:8px;height:34px;padding:0 12px;border:0;border-radius:99px;font-family:inherit;background:#0008;color:#fff;font-size:1rem;cursor:pointer;z-index:2}
+.cine{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;text-align:center;pointer-events:none;background:linear-gradient(#0008,#0000 30%,#0000 45%,#000d);text-shadow:0 2px 10px #000}
+.cine b{font-size:1.35rem;line-height:1.3;animation:rise 1.2s ease-out both}.cine span{color:#ffd24a;font-weight:800;letter-spacing:.04em;animation:rise 1.2s .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@media(prefers-reduced-motion:reduce){.cine *{animation:none!important}}
+.fab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;z-index:5;border:3px solid #fff;box-shadow:0 0 0 7px #7657ff44,0 8px 20px #0007}
+a.tg{display:block;text-align:center;margin:0 0 8px}.soon{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.3rem}
+/* PC স্ক্রিন */
+@media(min-width:900px){header,main{max-width:1100px}.grid{grid-template-columns:repeat(6,1fr)}.box .grid{grid-template-columns:repeat(3,1fr)}.list{grid-template-columns:repeat(4,1fr)}.cover video{aspect-ratio:21/8}.hero{min-height:300px}}
+</style></head><body>
+<header><span id="logo"><img src="logo.png" alt="ALPHA BOY TOPUP logo" style="width:60px;height:60px;border-radius:50%;display:block"></span><div><span id="sn">ALPHA BOY TOPUP</span><small id="tg">POWER UP YOUR GAME</small></div><a class="pill" href="#wallet" id="bal"></a><button id="th" style="border:0;background:none;font-size:1.3rem;padding:4px;cursor:pointer" aria-label="ডার্ক বা সাদা মোড">🌙</button><a class="pill" style="margin:0" href="#login">Login</a></header>
+<main id="app"></main>
+<a class="fab" href="#support" aria-label="সাপোর্ট"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H6a2 2 0 0 1-2-2zM20 14h-3v6h1a2 2 0 0 0 2-2z"/></svg></a>
+<nav><a href="#home"><b>⌂</b>হোম</a><a href="#orders"><b>🛍</b>অর্ডার</a><a class="plus" href="#wallet"><b>+</b>Add Money</a><a href="#support"><b>🎧</b>সাপোর্ট</a></nav>
+<script>
+const P=(c,n,p,i)=>({c,n,p,i,img:''});
+const D=[['UID টপ আপ','25 Diamond:20,50 Diamond:35,100 Diamond:70,115 Diamond:79,240 Diamond:158,610 Diamond:400,1240 Diamond:800,2530 Diamond:1610,5060 Diamond:3220,10120 Diamond:6440,Weekly:158,Monthly:790'],
+['উইকলি / মান্থলি','Weekly:158,Monthly:790,2X Weekly:316,3X Weekly:474,5X Weekly:790,2X Monthly:1580,1 Weekly + 1 Monthly:948,4 Weekly + 1 Monthly:1422'],
+['উইকলি লাইট','1x Weekly Lite:40,2x Weekly Lite:80,3x Weekly Lite:120,5x Weekly Lite:200'],
+['ইন্দোনেশিয়া সার্ভার','5 Diamond:10,50 Diamond:65,70 Diamond:90,100 Diamond:130,140 Diamond:180,355 Diamond:445,720 Diamond:890,Weekly:255,Monthly:820'],
+['লেভেল আপ পাস','Level 6:40,Level 10:75,Level 15:75,Level 20:75,Level 25:75,Level 30:105'],
+['ফ্রি ফায়ার লাইক','200 Likes:35,400 Likes (2 দিন):65,600 Likes (3 দিন):95,1400 Likes (7 দিন):215,3000 Likes (15 দিন):435,6000 Likes (1 মাস):825']];
+const IMG=['diamond.jpg','monthly.jpg','lite.jpg','diamond.jpg','level.png','like.jpg'];
+const packsD=D.flatMap(([c,l])=>l.split(',').map(x=>{const[n,p]=x.split(':');return{c,n,p:+p}}));
+const catsD=Object.fromEntries(D.map(([c],i)=>[c,''+IMG[i]]));
+let S={set:{notice:'ডেমো সাইট — কোনো টাকা পাঠাবেন না',banner:'UID দাও, প্যাকেজ নাও, টপ আপ করো',bimg:'banner.jpg',bkash:'',nagad:'',help:''},bal:0,orders:[],adds:[],packs:[{c:'ডায়মন্ড',n:'25 Diamonds',p:20,i:'',img:'diamond.jpg'},{c:'ডায়মন্ড',n:'50 Diamonds',p:35,i:'',img:'diamond.jpg'},{c:'ডায়মন্ড',n:'115 Diamonds',p:80,i:'',img:'diamond.jpg'},{c:'ডায়মন্ড',n:'240 Diamonds',p:160,i:'',img:'diamond.jpg'},{c:'ডায়মন্ড',n:'610 Diamonds',p:405,i:'',img:'diamond.jpg'},{c:'ডায়মন্ড',n:'1240 Diamonds',p:810,i:'',img:'diamond.jpg'},{c:'মেম্বারশিপ',n:'Weekly',p:160,i:'',img:'weekly.jpg'},{c:'মেম্বারশিপ',n:'Weekly Lite',p:40,i:'',img:'lite.jpg'},{c:'মেম্বারশিপ',n:'Monthly',p:790,i:'',img:'monthly.jpg'},{c:'লেভেল আপ',n:'Level Up Pass',p:390,i:'',img:'level.png'}]};
+S.packs=packsD;S.cats=catsD;
+try{const n=JSON.parse(localStorage.getItem('abt4')),o=JSON.parse(localStorage.getItem('abt3')||localStorage.getItem('abt2'));if(n)S=n;else if(o)S={...S,...o,set:{...S.set,...o.set,bimg:o.set.bimg||S.set.bimg},packs:packsD}}catch(e){}
+S.col=S.col||{};
+S.art??={};
+S.wins??=[];S.prizes??=[['Monthly',1,0],['Weekly',3,0],['Weekly Lite',3,0],['100 Diamond',3,0],['20 Diamond',20,0],['10 Diamond',50,0],['৳10 ডিসকাউন্ট',200,10],['৳5 ডিসকাউন্ট',700,5]];
+const total=()=>Math.max(10000,S.prizes.reduce((a,p)=>a+p[1],0));
+S.set.badge??='⚡ AI টপ আপ ২ সেকেন্ডে';
+S.packs.forEach(p=>{if(p.c=='লেভেল আপ পাস'&&/^Level \d+$/.test(p.n))p.n='Level Up Package - '+p.n});
+const COL=[['p','মেইন রং','#7657ff'],['bg','ব্যাকগ্রাউন্ড','#f4f6ff'],['card','কার্ড','#ffffff'],['ink','লেখা','#14162b'],['price','দামের রং','#5b3fe0']];
+let dark=false;try{dark=localStorage.getItem('abtTheme')=='dark'}catch(e){}
+const paint=()=>COL.forEach(([k])=>S.col[k]&&!(dark&&['bg','card','ink'].includes(k))?document.documentElement.style.setProperty('--'+k,S.col[k]):document.documentElement.style.removeProperty('--'+k));
+let sel=null,msg='';
+const $=i=>document.getElementById(i),app=$('app');
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem('abt4',JSON.stringify(S))}catch(e){msg='সেভ হয়নি: ছবি ছোট বা কম দাও।'}};
+const bg=u=>u?` style="background-image:url(${u})"`:'';
+const num=()=>['bkash','nagad'].map(k=>`<div class="box row" data-m="${k}"><span>${k=='bkash'?'bKash':'Nagad'}: <b>${E(S.set[k]||'শীঘ্রই আসবে')}</b></span>${S.set[k]?`<button class="btn" data-copy="${k}">কপি</button>`:''}</div>`).join('');
+const card=o=>`<div class="box row"><span><b>UID ••••${o.uid.slice(-4)}</b><br><span class="note">${E(o.name)} — ৳${o.price} · ${o.id}</span></span><b>${o.st}</b></div>`;
+const opt=(a,v)=>a.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('');
+const cats=()=>[...new Set(S.packs.map(p=>p.c))];
+const art=c=>{const u=S.cats[c];return `<div class="art" ${u?`style="background-image:url(${u});${u.endsWith('.png')?'background-size:contain;background-repeat:no-repeat':''}"`:''}><em>${E(S.art?.[c]??c)}</em></div>`};
+const recent=()=>`<h2>সাম্প্রতিক অর্ডার</h2>${S.orders.slice(0,8).map(card).join('')||'<p class="note">আসল অর্ডার এলে এখানে দেখাবে।</p>'}`;
+const step=(n,t,h)=>`<div class="box"><h3><i>${n}</i>${t}</h3>${h}</div>`;
+const cat=c=>`<div class="box head">${art(c)}<div><b>${E(c)}</b><br><span class="badge">${E(S.set.badge)}</span></div></div>`+
+step(1,'Select Recharge',`<div class="list">${S.packs.map((p,i)=>p.c!=c?'':`<button class="pk${sel===i?' on':''}" data-pk="${i}"><span>${E(p.n)}<br><b>৳${p.p}</b></span></button>`).join('')}</div>`)+
+step(2,'Account Info',`<label>এখানে আইডি কোড দিন<input id="uid" inputmode="numeric" placeholder="এখানে আইডি কোড দিন"></label><button class="btn wide" data-do="name">আপনার গেম আইডির নাম চেক করুন</button><p class="note" id="nm"></p>`)+
+step(3,'Select one option',`<div class="grid">${[['Wallet','Wallet Pay'],['bKash','bKash'],['Nagad','Nagad']].map(([v,l],i)=>`<button class="pk${i==1?' on':''}" data-pay="${v}"><span><img src="${S.set['logo'+v]||{bKash:'bkash.png',Nagad:'nagad.png'}[v]||''}" alt="" style="width:56px;height:56px;object-fit:contain;display:${v=='Wallet'&&!S.set.logoWallet?'none':'block'};margin:auto;background:#fff;border-radius:12px">${v=='Wallet'&&!S.set.logoWallet?'<i style="display:block;font:normal 2.4rem/56px sans-serif">👛</i>':''}${l}</span></button>`).join('')}</div><input type="hidden" id="pay" value="bKash"><p id="pick">${sel===null?'উপর থেকে প্যাকেজ বাছো':E(S.packs[sel].n)+' — ৳'+S.packs[sel].p}</p>${how()}${num()}<input id="trx" placeholder="Transaction ID (Wallet হলে লাগবে না)"><button class="btn wide" data-do="order">অর্ডার কনফার্ম করো</button><p role="alert">${msg}</p>`);
+const how=()=>{const t=E(S.set.paytype||'Send Money');return `<div class="box" id="how"><b>নিচের নম্বরে ${t} করো</b><br>১. <span data-m="bkash">bKash অ্যাপ (বা *247#)</span><span data-m="nagad">Nagad অ্যাপ (বা *167#)</span> খোলো।<br>২. <b>${t}</b> চাপো, নিচের নম্বরটা দাও।<br>৩. ঠিক টাকার পরিমাণ লিখে নিজের অ্যাপে কনফার্ম করো।<br>৪. Transaction ID (TrxID) কপি করে এখানে বসাও।<p class="note">তোমার PIN বা OTP কাউকে দেবে না।</p></div>`};
+const stats=()=>{const sum=a=>a.reduce((t,x)=>t+(x.price??x.amt),0),done=S.orders.filter(o=>o.st=='Completed');return '<h2>হিসাব</h2><div class="list">'+[['মোট বিক্রি (Completed)','৳'+sum(done)],['মোট অর্ডার',S.orders.length],['বাকি অর্ডার',S.orders.filter(o=>['Pending','Paid','Processing'].includes(o.st)).length],['অনুমোদিত Add Money','৳'+sum(S.adds.filter(a=>a.st=='Approved'))]].map(([l,v])=>`<div class="box">${l}<h2>${v}</h2></div>`).join('')+'</div>'};
+const V={
+home:()=>`<div class="notice"><b>NOTICE</b><marquee>${E(S.set.notice)}</marquee></div>${S.set.novideo?`<div class="hero"${bg(S.set.bimg)}><span>${E(S.set.banner)}</span></div>`:`<div class="cover"><video src="cover.mp4" poster="cover.jpg" autoplay muted loop playsinline></video><button class="snd" data-do="sound" aria-label="সাউন্ড অন বা অফ">🔊</button><div class="cine"><b>${E(S.set.banner)}</b><span>${E(S.set.badge)}</span></div></div>`}<a class="btn" href="#support">✈ সাপোর্ট</a> <a class="btn" href="#spin">🎁 লাকি স্পিন</a><h2>REGULAR GAME TOPUP</h2><div class="grid">${cats().map((c,i)=>`<a class="pk" href="#c${i}">${art(c)}<span>${E(c)}<br><small class="badge">${E(S.set.badge)}</small></span></a>`).join('')}</div>${recent()}`,
+login:()=>`<h2>লগইন</h2><button class="btn wide" data-do="glogin">Google (Gmail) দিয়ে লগইন</button><p class="note" id="gm"></p>`,
+spin:()=>`<h2>ফ্রি লাকি স্পিন</h2><p class="note">প্রতিটা Completed অর্ডারে ১টা ফ্রি স্পিন। বাকি: <b>${S.orders.filter(o=>o.st=='Completed'&&!o.spun).length}</b></p><div id="wheel"></div><button class="btn wide" data-do="spin">স্পিন করো</button><h3 id="won" role="status"></h3><details><summary>পুরস্কার ও জেতার সম্ভাবনা</summary>${S.prizes.map(p=>`<div class="box row"><span>${E(p[0])}</span><b>${+(p[1]*100/total()).toFixed(2)}%</b></div>`).join('')}<p class="note">বাকি সময় কোনো পুরস্কার নেই।</p></details>`,
+orders:()=>'<h2>আমার অর্ডার</h2>'+(S.orders.map(card).join('')||'<p>এখনো অর্ডার নেই।</p>'),
+wallet:()=>`<h2>Add Money</h2><div class="list"><button class="pk on" data-pay="bKash"><span><img src="${S.set.logobKash||'bkash.png'}" alt="" style="width:56px;height:56px;object-fit:contain"><br>bKash</span></button><button class="pk" data-pay="Nagad"><span><img src="${S.set.logoNagad||'nagad.png'}" alt="" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:12px"><br>Nagad</span></button></div><input type="hidden" id="pay" value="bKash">${how()}${num()}<input id="amt" type="number" placeholder="টাকার পরিমাণ"><input id="atrx" placeholder="Transaction ID"><button class="btn wide" data-do="add">রিকোয়েস্ট পাঠাও</button><p role="alert">${msg}</p>`+S.adds.map(a=>`<div class="box">৳${a.amt} · ${E(a.trx)} · ${a.st}</div>`).join(''),
+support:()=>`<h2>সাপোর্ট</h2>${/^https:\/\//.test(S.set.tg||'')?`<a class="btn wide tg" href="${E(S.set.tg)}" target="_blank" rel="noopener">✈ Contact Telegram</a>`:'<div class="box">✈ Contact Telegram: শীঘ্রই আসবে</div>'}<div class="box">${/^https:\/\//.test(S.set.help)?`<a href="${E(S.set.help)}" target="_blank" rel="noopener">Telegram / WhatsApp এ মেসেজ দাও</a>`:'শীঘ্রই আসবে'}<p class="note">আমরা কখনো PIN বা OTP চাই না।</p></div><h2>কিভাবে টপ আপ করবে</h2><div class="box">১. হোম থেকে ক্যাটাগরি বাছো।<br>২. প্যাকেজে চাপ দাও।<br>৩. তোমার গেমের UID লেখো।<br>৪. bKash বা Nagad বাছো, দেখানো নম্বরে ঠিক টাকা পাঠাও।<br>৫. Transaction ID বসিয়ে অর্ডার কনফার্ম করো।</div><h2>ভিডিও দেখে টপ আপ</h2>${/^https:\/\//.test(S.set.tut||'')?`<a class="btn wide tg" href="${E(S.set.tut)}" target="_blank" rel="noopener">▶ ভিডিও দেখো</a>`:'<div class="box soon">▶<br>ভিডিও শীঘ্রই আসছে</div>'}`,
+admin:()=>stats()+'<h2>অর্ডার স্ট্যাটাস</h2>'+S.orders.map((o,i)=>`<div class="box"><b>${E(o.name)} — ৳${o.price}</b>${S.packs.some(p=>p.c+' · '+p.n==o.name&&p.p==o.price)?'':' <b>⚠ দাম মিলছে না</b>'}<br>UID ${E(o.uid)}<br>${o.pay} TrxID ${E(o.trx)}<br>${E(o.email||'')} · ${o.id}<select data-st="${i}">${opt(['Pending','Paid','Processing','Completed','Failed','Refunded'],o.st)}</select></div>`).join('')+
+'<h2>Add Money যাচাই</h2>'+S.adds.map((a,i)=>`<div class="box row"><span>৳${a.amt} · ${E(a.trx)} · ${a.st}</span>${a.st=='Pending'?`<button class="btn" data-ok="${i}">Approve</button>`:''}</div>`).join('')+'<h2>স্পিন বিজয়ী</h2>'+S.wins.map(w=>`<div class="box">${E(w.n)} · UID ${E(w.uid)} · ${w.id}</div>`).join('')+`<h2>সাপ্লায়ার API</h2><div class="box"><label>সাপ্লায়ারের নাম<input data-set="apiName" value="${E(S.set.apiName||'')}"></label><label>API URL<input data-set="apiUrl" value="${E(S.set.apiUrl||'')}" placeholder="https://"></label><p class="note">API Key এখানে দেবে না। ওটা Vercel-এ SUPPLIER_KEY নামে রাখবে। এই ডেমো থেকে API-তে কোনো অর্ডার যায় না।</p></div>`+`<h2>রং</h2><div class="box">${COL.map(([k,l,d])=>`<label class="row">${l}<input type="color" data-col="${k}" value="${S.col[k]||d}"></label>`).join('')}<button class="btn" data-do="reset">আগের রং ফেরাও</button></div><h2>সাইট সেটিং</h2><p class="note">বদল ২-৩ সেকেন্ডে সবার জন্য সেভ হয়।${msg}</p>`+
+[['name','সাইটের নাম'],['tag','ট্যাগলাইন'],['badge','টপ আপ ব্যাজের লেখা'],['notice','নোটিশ'],['banner','ব্যানারের লেখা'],['bkash','bKash নম্বর'],['nagad','Nagad নম্বর'],['tg','Telegram লিংক (https://t.me/...)'],['tut','টিউটোরিয়াল ভিডিও লিংক (https://)'],['help','সাপোর্ট লিংক (https://)']].map(([k,l])=>`<label>${l}<input data-set="${k}" value="${E(S.set[k]||'')}"></label>`).join('')+
+`<button class="btn" data-do="video">ভিডিও কভার ফেরাও</button><label>পেমেন্টের ধরন (Send Money / Payment)<input data-set="paytype" value="${E(S.set.paytype||'Send Money')}"></label><label>bKash লোগো<input type="file" accept="image/*" data-img="logobKash"></label><label>Nagad লোগো<input type="file" accept="image/*" data-img="logoNagad"></label><label>লোগো<input type="file" accept="image/*" data-img="logo"></label><button class="btn" data-do="nologo">আগের লোগো</button><label>ব্যানারের ছবি<input type="file" accept="image/*" data-img="b"></label><h2>কার্ডের হলুদ লেখা</h2><p class="note">খালি রাখলে লেখা থাকবে না।</p>`+cats().map(c=>`<label class="box" style="display:block">${E(c)}<input data-art="${E(c)}" value="${E(S.art[c]??c)}"></label>`).join('')+'<h2>ক্যাটাগরির ছবি</h2>'+cats().map(c=>`<label class="box" style="display:block">${E(c)}<input type="file" accept="image/*" data-img="${E(c)}"></label>`).join('')+'<h2>প্রোডাক্ট ও দাম</h2>'+
+S.packs.map((p,i)=>`<div class="box"><input data-i="${i}" data-k="n" value="${E(p.n)}" aria-label="নাম"><input data-i="${i}" data-k="c" value="${E(p.c)}" aria-label="ক্যাটাগরি"><input type="number" data-i="${i}" data-k="p" value="${p.p}" aria-label="দাম"><input data-i="${i}" data-k="code" value="${E(p.code||'')}" placeholder="সাপ্লায়ারের প্রোডাক্ট কোড" aria-label="কোড"><button class="btn" data-del="${i}">মুছে দাও</button></div>`).join('')+
+'<button class="btn wide" data-do="new">+ নতুন প্রোডাক্ট</button><h2>স্পিন: ১০,০০০ বারে কতবার পড়বে</h2>'+S.prizes.map((p,i)=>`<label class="box row">${E(p[0])}<input type="number" min="0" style="width:100px" data-pz="${i}" value="${p[1]}"></label>`).join('')
+};
+let open=false,taps=0;const pin=()=>{try{return localStorage.getItem('abtPin')}catch(e){return null}};const panel=V.admin;
+V.admin=()=>open?panel():`<h2>শুধু মালিকের জন্য</h2><input type="password" id="pw" placeholder="${pin()?'পাসওয়ার্ড':'নতুন পাসওয়ার্ড বানাও (কমপক্ষে ৬ অক্ষর)'}"><button class="btn wide" data-do="unlock">ঢুকো</button><p role="alert"></p>`;
+const setTheme=()=>{document.documentElement.dataset.theme=dark?'dark':'light';$('th').textContent=dark?'☀️':'🌙';paint()};
+$('th').onclick=()=>{dark=!dark;try{localStorage.setItem('abtTheme',dark?'dark':'light')}catch(e){}setTheme()};
+$('logo').onclick=()=>{if(++taps>=5){taps=0;location.hash='admin'}};
+setTheme();
+const MARK=$('logo').innerHTML;
+const brand=()=>{$('logo').innerHTML=S.set.logo?`<img src="${S.set.logo}" alt="logo" style="height:44px;max-width:120px;display:block">`:MARK;$('sn').textContent=S.set.name||'ALPHA BOY TOPUP';$('tg').textContent=S.set.tag||'POWER UP YOUR GAME'};
+function show(){brand();const h=location.hash.slice(1),c=/^c\d+$/.test(h)?cats()[h.slice(1)]:null,v=V[h]?h:'home';app.innerHTML=(S.set.badge&&v!='admin'&&(v!='home'||c||S.set.novideo)?`<p class="badge">${E(S.set.badge)}</p>`:'')+(c?cat(c):V[v]());$('bal').textContent='৳'+S.bal;const vid=app.querySelector('video');if(vid){vid.muted=mute;const sb=app.querySelector('.snd'),lbl=()=>sb.textContent=vid.muted?'🔇 সাউন্ড বন্ধ':'🔊 সাউন্ড চালু';vid.onvolumechange=lbl;lbl();vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{})})}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+v))}
+const redraw=()=>{const y=scrollY;show();scrollTo(0,y)};
+const used=t=>[...S.orders,...S.adds].some(x=>x.trx&&x.trx.toLowerCase()==t.toLowerCase());
+app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;msg='';
+if(d.pk){sel=+d.pk;app.querySelectorAll('[data-pk]').forEach(x=>x.classList.toggle('on',x===b));$('pick').textContent=S.packs[sel].n+' — ৳'+S.packs[sel].p;return}
+if(d.pay){$('pay').value=d.pay;app.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('on',x===b));
+const m=d.pay.toLowerCase(),w=m=='wallet';app.querySelectorAll('[data-m]').forEach(x=>x.style.display=x.dataset.m!=m?'none':x.classList.contains('row')?'flex':'inline');
+$('how').style.display=w?'none':'';if($('trx'))$('trx').style.display=w?'none':'';return}
+if(d.do=='name'){$('nm').textContent='নাম চেক আপাতত নেই। UID ভালো করে মিলিয়ে দাও।';return}
+if(d.do=='glogin'){$('gm').textContent='ডেমোতে আসল লগইন হয় না। Supabase যুক্ত করলে চালু হবে।';return}
+if(d.do=='spin'){const o=S.orders.find(o=>o.st=='Completed'&&!o.spun);if(!o){$('won').textContent='স্পিন করতে একটা Completed অর্ডার লাগবে।';return}
+let r=crypto.getRandomValues(new Uint32Array(1))[0]%total();const p=S.prizes.find(p=>(r-=p[1])<0);o.spun=true;if(p){S.bal+=p[2];S.wins.unshift({n:p[0],uid:o.uid,id:o.id})}save();b.disabled=true;$('wheel').style.transform='rotate(1800deg)';setTimeout(()=>{if($('won'))$('won').textContent=p?'🎉 তুমি পেয়েছ: '+p[0]:'এবার কিছু পাওনি। পরের অর্ডারে আবার চেষ্টা করো।'},2000);return}
+if(d.do=='sound'){const v=app.querySelector('video');v.muted=!v.muted;mute=v.muted;v.play().catch(()=>{});return}
+if(d.do=='unlock'){const v=$('pw').value,o=pin();if(o?v==o:v.length>=6){if(!o)try{localStorage.setItem('abtPin',v)}catch(e){}open=true;redraw()}else b.nextElementSibling.textContent=o?'ভুল পাসওয়ার্ড':'কমপক্ষে ৬ অক্ষর দাও';return}
+if(d.copy){navigator.clipboard?.writeText(S.set[d.copy]);b.textContent='কপি হয়েছে';return}
+if(d.del){S.packs.splice(+d.del,1);sel=null}
+if(d.ok){const a=S.adds[d.ok];if(a.st=='Pending'){a.st='Approved';S.bal+=a.amt}}
+if(d.do=='reset'){S.col={};paint()}
+if(d.do=='video')S.set.novideo=false;
+if(d.do=='nologo')S.set.logo='';
+if(d.do=='light'){S.col={p:'#7657ff',bg:'#f4f6ff',card:'#ffffff',ink:'#14162b',price:'#5b3fe0'};paint()}
+if(d.do=='new')S.packs.push({c:'নতুন ক্যাটাগরি',n:'নতুন প্যাকেজ',p:100});
+if(d.do=='add'){const amt=+$('amt').value,trx=$('atrx').value.trim();if(amt>0&&trx&&!used(trx))S.adds.unshift({amt,trx,st:'Pending'});else msg='সঠিক টাকা ও নতুন Transaction ID দাও।'}
+if(d.do=='order'){const uid=$('uid').value.trim(),pay=$('pay').value,trx=pay=='Wallet'?'':$('trx').value.trim(),p=S.packs[sel];
+if(!p||!/^\d{6,15}$/.test(uid))msg='প্যাকেজ ও সঠিক UID দাও।';else if(pay=='Wallet'&&S.bal<p.p)msg='ওয়ালেটে যথেষ্ট টাকা নেই।';else if(pay!='Wallet'&&(!trx||used(trx)))msg='নতুন Transaction ID দাও।';
+else{if(pay=='Wallet')S.bal-=p.p;S.orders.unshift({id:'ABT-'+Date.now().toString(36).toUpperCase(),uid,pay,trx,name:p.n,price:p.p,st:pay=='Wallet'?'Paid':'Pending'});sel=null;save();location.hash='orders';return}
+const el=b.nextElementSibling;el.textContent=msg;return}
+save();redraw()};
+app.onchange=e=>{const t=e.target,d=t.dataset;msg='';
+if(d.img!==undefined){const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),w=d.img=='b'?640:300;c.width=w;c.height=w*im.height/im.width;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL(d.img.startsWith('logo')?'image/png':'image/jpeg',.8);if(d.img.startsWith('logo'))S.set[d.img]=u;else if(d.img=='b'){S.set.bimg=u;S.set.novideo=true}else S.cats[d.img]=u;msg='ছবি যোগ হয়েছে।';save();redraw()};im.src=URL.createObjectURL(t.files[0]);return}
+if(d.col){S.col[d.col]=t.value;paint()}
+if(d.art!==undefined){S.art[d.art]=t.value.trim();save()}
+if(d.set){S.set[d.set]=t.value.trim();brand()}
+if(d.k){const v=d.k=='p'?+t.value:t.value.trim();if(v)S.packs[d.i][d.k]=v}
+if(d.st)S.orders[d.st].st=t.value;
+if(d.pz)S.prizes[d.pz][1]=Math.max(0,Math.floor(+t.value)||0);
+if(d.set||d.k||d.st||d.col||d.pz)save()};
+let mute=false;addEventListener('click',e=>{const v=app.querySelector('video');if(v&&v.muted&&!mute&&!e.target.closest('.snd')){v.muted=false;v.play().catch(()=>{})}});
+paint();onhashchange=()=>{msg='';sel=null;show();scrollTo(0,0)};show();
+</script><script type="module" src="firebase.js"></script></body></html>
